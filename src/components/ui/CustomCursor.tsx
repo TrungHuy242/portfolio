@@ -1,10 +1,11 @@
 import { useEffect, useRef, useCallback } from 'react';
 import gsap from 'gsap';
 
+const INTERACTIVE_SELECTOR = 'a, button, input, textarea, [role="button"], .hover-target';
+
 /**
  * Custom cursor with dot + ring that follows mouse movement.
- * Only renders on devices with fine pointer (mouse).
- * Uses proper cleanup to avoid memory leaks.
+ * Uses event delegation so dynamically rendered buttons/tabs also trigger hover state.
  */
 const CustomCursor = () => {
   const dot = useRef<HTMLDivElement>(null);
@@ -13,41 +14,37 @@ const CustomCursor = () => {
   const handleMouseMove = useCallback((e: MouseEvent) => {
     if (!dot.current || !ring.current) return;
     gsap.to(dot.current, { x: e.clientX, y: e.clientY, duration: 0.1, ease: 'power2.out' });
-    gsap.to(ring.current, { x: e.clientX, y: e.clientY, duration: 0.8, ease: 'power3.out' });
+    gsap.to(ring.current, { x: e.clientX, y: e.clientY, duration: 0.65, ease: 'power3.out' });
   }, []);
 
   useEffect(() => {
-    // Skip for touch devices
     if (window.matchMedia('(pointer: coarse)').matches) return;
 
+    const handlePointerOver = (e: PointerEvent) => {
+      const target = e.target as Element | null;
+      if (target?.closest(INTERACTIVE_SELECTOR)) {
+        gsap.to(ring.current, { scale: 1.5, borderColor: '#22D3EE', duration: 0.25 });
+        gsap.to(dot.current, { scale: 0, duration: 0.25 });
+      }
+    };
+
+    const handlePointerOut = (e: PointerEvent) => {
+      const target = e.target as Element | null;
+      const related = e.relatedTarget as Element | null;
+      if (target?.closest(INTERACTIVE_SELECTOR) && !related?.closest(INTERACTIVE_SELECTOR)) {
+        gsap.to(ring.current, { scale: 1, borderColor: 'rgba(255,255,255,0.3)', duration: 0.25 });
+        gsap.to(dot.current, { scale: 1, duration: 0.25 });
+      }
+    };
+
     window.addEventListener('mousemove', handleMouseMove);
+    document.addEventListener('pointerover', handlePointerOver);
+    document.addEventListener('pointerout', handlePointerOut);
 
-    // Hover effect handlers stored for cleanup
-    const interactables = document.querySelectorAll('a, button, input, textarea, .hover-target');
-    const enterHandlers: Array<() => void> = [];
-    const leaveHandlers: Array<() => void> = [];
-
-    interactables.forEach((el, i) => {
-      enterHandlers[i] = () => {
-        gsap.to(ring.current, { scale: 1.5, borderColor: '#22D3EE', duration: 0.3 });
-        gsap.to(dot.current, { scale: 0, duration: 0.3 });
-      };
-      leaveHandlers[i] = () => {
-        gsap.to(ring.current, { scale: 1, borderColor: 'rgba(255,255,255,0.3)', duration: 0.3 });
-        gsap.to(dot.current, { scale: 1, duration: 0.3 });
-      };
-
-      el.addEventListener('mouseenter', enterHandlers[i]);
-      el.addEventListener('mouseleave', leaveHandlers[i]);
-    });
-
-    // Proper cleanup - removes ALL event listeners
     return () => {
       window.removeEventListener('mousemove', handleMouseMove);
-      interactables.forEach((el, i) => {
-        el.removeEventListener('mouseenter', enterHandlers[i]);
-        el.removeEventListener('mouseleave', leaveHandlers[i]);
-      });
+      document.removeEventListener('pointerover', handlePointerOver);
+      document.removeEventListener('pointerout', handlePointerOut);
     };
   }, [handleMouseMove]);
 
@@ -62,7 +59,7 @@ const CustomCursor = () => {
       />
       <div
         ref={ring}
-        className="w-12 h-12 border border-white/30 rounded-full absolute top-0 left-0 -translate-x-1/2 -translate-y-1/2"
+        className="w-11 h-11 border border-white/30 rounded-full absolute top-0 left-0 -translate-x-1/2 -translate-y-1/2"
       />
     </div>
   );

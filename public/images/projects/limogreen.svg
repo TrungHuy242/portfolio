@@ -1,0 +1,99 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 1000" width="1600" height="1000">
+  <defs>
+    <linearGradient id="bg3" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#040d0a"/>
+      <stop offset="55%" stop-color="#071a14"/>
+      <stop offset="100%" stop-color="#05080d"/>
+    </linearGradient>
+    <linearGradient id="emeraldGrad" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#10b981"/>
+      <stop offset="100%" stop-color="#22d3ee"/>
+    </linearGradient>
+  </defs>
+
+  <rect width="1600" height="1000" fill="url(#bg3)"/>
+  <circle cx="1220" cy="340" r="360" fill="#10b981" fill-opacity="0.11"/>
+  <circle cx="320" cy="760" r="280" fill="#22d3ee" fill-opacity="0.08"/>
+
+  <!-- Browser Window -->
+  <rect x="90" y="75" width="1420" height="850" rx="22" fill="#07110e" stroke="#10b981" stroke-opacity="0.22" stroke-width="2"/>
+  <rect x="90" y="75" width="1420" height="62" rx="22" fill="#0c1915"/>
+  <rect x="90" y="115" width="1420" height="22" fill="#0c1915"/>
+  <circle cx="132" cy="106" r="8" fill="#ef4444" fill-opacity="0.8"/>
+  <circle cx="158" cy="106" r="8" fill="#f59e0b" fill-opacity="0.8"/>
+  <circle cx="184" cy="106" r="8" fill="#10b981" fill-opacity="0.8"/>
+
+  <rect x="230" y="88" width="520" height="36" rx="9" fill="#050b09" stroke="#ffffff" stroke-opacity="0.08"/>
+  <text x="252" y="111" fill="#94a3b8" font-family="monospace" font-size="16">https://limogreen.vercel.app</text>
+
+  <rect x="1145" y="89" width="330" height="34" rx="17" fill="#052e23" stroke="#10b981" stroke-opacity="0.5"/>
+  <text x="1172" y="111" fill="#34d399" font-family="sans-serif" font-weight="700" font-size="13" letter-spacing="1.5">COMMERCIAL • NEXT.JS 16 SEO</text>
+
+  <!-- Navbar inside landing page -->
+  <text x="150" y="205" fill="#34d399" font-family="sans-serif" font-weight="900" font-size="30" letter-spacing="1">LIMOGREEN</text>
+  <text x="930" y="202" fill="#cbd5e1" font-family="sans-serif" font-size="16">Tuyến xe</text>
+  <text x="1045" y="202" fill="#cbd5e1" font-family="sans-serif" font-size="16">Bảng giá</text>
+  <text x="1160" y="202" fill="#cbd5e1" font-family="sans-serif" font-size="16">VinFast VF8</text>
+  <rect x="1295" y="176" width="165" height="42" rx="21" fill="url(#emeraldGrad)"/>
+  <text x="1328" y="203" fill="#04120d" font-family="sans-serif" font-weight="800" font-size="15">Đặt Xe Ngay</text>
+
+  <!-- Hero Copy Left -->
+  <rect x="150" y="268" width="290" height="34" rx="17" fill="#10b981" fill-opacity="0.14" stroke="#10b981" stroke-opacity="0.4"/>
+  <text x="174" y="290" fill="#34d399" font-family="sans-serif" font-weight="700" font-size="13" letter-spacing="1.5">XE ĐIỆN CAO CẤP VINFAST VF8</text>
+
+  <text x="150" y="372" fill="#f8fafc" font-family="sans-serif" font-weight="900" font-size="58">Đà Nẵng ⇄ Huế</text>
+  <text x="150" y="442" fill="url(#emeraldGrad)" font-family="sans-serif" font-weight="900" font-size="58">⇄ Quảng Trị</text>
+
+  <text x="150" y="502" fill="#94a3b8" font-family="sans-serif" font-size="20">Đưa đón tận nơi • Không mùi xăng xe • Đặt chuyến nhanh qua Zalo &amp; Hotline</text>
+
+  <!-- Route Timeline Visual -->
+  <rect x="150" y="555" width="720" height="145" rx="18" fill="#0b1a15" stroke="#10b981" stroke-opacity="0.25"/>
+  <line x1="235" y1="620" x2="775" y2="620" stroke="url(#emeraldGrad)" stroke-width="4" stroke-dasharray="10 6"/>
+  <circle cx="235" cy="620" r="14" fill="#10b981"/>
+  <circle cx="505" cy="620" r="14" fill="#22d3ee"/>
+  <circle cx="775" cy="620" r="14" fill="#34d399"/>
+
+  <text x="195" y="665" fill="#f8fafc" font-family="sans-serif" font-weight="700" font-size="18">Đà Nẵng</text>
+  <text x="472" y="665" fill="#f8fafc" font-family="sans-serif" font-weight="700" font-size="18">TP. Huế</text>
+  <text x="730" y="665" fill="#f8fafc" font-family="sans-serif" font-weight="700" font-size="18">Quảng Trị</text>
+
+  <!-- SEO & Performance Metrics Bar -->
+  <rect x="150" y="735" width="225" height="125" rx="14" fill="#0b1a15" stroke="#ffffff" stroke-opacity="0.08"/>
+  <text x="176" y="788" fill="#34d399" font-family="sans-serif" font-weight="900" font-size="40">100</text>
+  <text x="176" y="824" fill="#94a3b8" font-family="sans-serif" font-size="14">Technical SEO &amp; JSON-LD</text>
+
+  <rect x="398" y="735" width="225" height="125" rx="14" fill="#0b1a15" stroke="#ffffff" stroke-opacity="0.08"/>
+  <text x="424" y="788" fill="#22d3ee" font-family="sans-serif" font-weight="900" font-size="40">VF8</text>
+  <text x="424" y="824" fill="#94a3b8" font-family="sans-serif" font-size="14">100% Đội xe Điện Xanh</text>
+
+  <rect x="646" y="735" width="224" height="125" rx="14" fill="#0b1a15" stroke="#ffffff" stroke-opacity="0.08"/>
+  <text x="672" y="788" fill="#f8fafc" font-family="sans-serif" font-weight="900" font-size="40">24/7</text>
+  <text x="672" y="824" fill="#94a3b8" font-family="sans-serif" font-size="14">Zalo &amp; Pixel Conversion</text>
+
+  <!-- Right Booking Card -->
+  <rect x="925" y="265" width="535" height="595" rx="22" fill="#0d1e18" stroke="#10b981" stroke-opacity="0.35" stroke-width="1.5"/>
+  <text x="970" y="322" fill="#f8fafc" font-family="sans-serif" font-weight="800" font-size="26">Đặt Chuyến Nhanh</text>
+  <text x="970" y="352" fill="#94a3b8" font-family="sans-serif" font-size="15">Xác nhận tài xế đón tận nhà chỉ trong 2 phút</text>
+
+  <rect x="970" y="388" width="445" height="72" rx="12" fill="#07120e" stroke="#ffffff" stroke-opacity="0.1"/>
+  <text x="994" y="415" fill="#64748b" font-family="sans-serif" font-size="12">ĐIỂM ĐÓN</text>
+  <text x="994" y="442" fill="#f8fafc" font-family="sans-serif" font-weight="600" font-size="17">Sân bay Quốc tế Đà Nẵng / Trung tâm TP</text>
+
+  <rect x="970" y="480" width="445" height="72" rx="12" fill="#07120e" stroke="#ffffff" stroke-opacity="0.1"/>
+  <text x="994" y="507" fill="#64748b" font-family="sans-serif" font-size="12">ĐIỂM ĐẾN</text>
+  <text x="994" y="534" fill="#f8fafc" font-family="sans-serif" font-weight="600" font-size="17">TP. Đông Hà, Quảng Trị</text>
+
+  <rect x="970" y="572" width="212" height="72" rx="12" fill="#07120e" stroke="#10b981" stroke-opacity="0.4"/>
+  <text x="994" y="599" fill="#34d399" font-family="sans-serif" font-size="12">LOẠI DỊCH VỤ</text>
+  <text x="994" y="626" fill="#f8fafc" font-family="sans-serif" font-weight="700" font-size="16">Ghép ghế VIP</text>
+
+  <rect x="1203" y="572" width="212" height="72" rx="12" fill="#07120e" stroke="#ffffff" stroke-opacity="0.1"/>
+  <text x="1227" y="599" fill="#64748b" font-family="sans-serif" font-size="12">BAO XE RIÊNG</text>
+  <text x="1227" y="626" fill="#cbd5e1" font-family="sans-serif" font-weight="700" font-size="16">VinFast VF8 4-5C</text>
+
+  <rect x="970" y="676" width="445" height="62" rx="14" fill="url(#emeraldGrad)"/>
+  <text x="1085" y="714" fill="#04120d" font-family="sans-serif" font-weight="900" font-size="18">GỌI ĐẶT XE • 0933 737 474</text>
+
+  <rect x="970" y="756" width="445" height="58" rx="14" fill="#082438" stroke="#38bdf8" stroke-opacity="0.45"/>
+  <text x="1095" y="792" fill="#7dd3fc" font-family="sans-serif" font-weight="800" font-size="17">CHAT ZALO TƯ VẤN NGAY</text>
+</svg>

@@ -1,0 +1,96 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 1000" width="1600" height="1000">
+  <defs>
+    <linearGradient id="bg4" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#09070f"/>
+      <stop offset="100%" stop-color="#130d24"/>
+    </linearGradient>
+    <linearGradient id="purpleCyan" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#a855f7"/>
+      <stop offset="100%" stop-color="#22d3ee"/>
+    </linearGradient>
+  </defs>
+
+  <rect width="1600" height="1000" fill="url(#bg4)"/>
+  <circle cx="300" cy="220" r="320" fill="#a855f7" fill-opacity="0.1"/>
+  <circle cx="1300" cy="780" r="320" fill="#22d3ee" fill-opacity="0.08"/>
+
+  <!-- Browser Window -->
+  <rect x="90" y="75" width="1420" height="850" rx="22" fill="#0d0b16" stroke="#ffffff" stroke-opacity="0.14" stroke-width="2"/>
+  <rect x="90" y="75" width="1420" height="62" rx="22" fill="#151224"/>
+  <rect x="90" y="115" width="1420" height="22" fill="#151224"/>
+  <circle cx="132" cy="106" r="8" fill="#ef4444" fill-opacity="0.8"/>
+  <circle cx="158" cy="106" r="8" fill="#f59e0b" fill-opacity="0.8"/>
+  <circle cx="184" cy="106" r="8" fill="#10b981" fill-opacity="0.8"/>
+
+  <rect x="230" y="88" width="560" height="36" rx="9" fill="#090710" stroke="#ffffff" stroke-opacity="0.08"/>
+  <text x="252" y="111" fill="#94a3b8" font-family="monospace" font-size="16">zhongruan-lms.edu.vn/portal/academic-overview</text>
+
+  <rect x="1135" y="89" width="340" height="34" rx="17" fill="#24123b" stroke="#a855f7" stroke-opacity="0.55"/>
+  <text x="1160" y="111" fill="#d8b4fe" font-family="sans-serif" font-weight="700" font-size="13" letter-spacing="1.5">153 COMMITS • EXPRESS 5 + PRISMA 7</text>
+
+  <!-- Header & 4-Role Switcher -->
+  <text x="145" y="205" fill="#f8fafc" font-family="sans-serif" font-weight="900" font-size="30">ZHONG RUAN <tspan fill="#c084fc">LMS</tspan></text>
+  <text x="145" y="234" fill="#94a3b8" font-family="sans-serif" font-size="15">Hệ thống Quản lý Đào tạo &amp; Học tập Trung tâm Tiếng Trung</text>
+
+  <g font-family="sans-serif" font-weight="700" font-size="14">
+    <rect x="920" y="180" width="120" height="40" rx="20" fill="#1a162b" stroke="#ffffff" stroke-opacity="0.1"/>
+    <text x="958" y="205" fill="#94a3b8">Guest</text>
+    <rect x="1052" y="180" width="130" height="40" rx="20" fill="#a855f7" fill-opacity="0.24" stroke="#a855f7"/>
+    <text x="1090" y="205" fill="#e9d5ff">Student</text>
+    <rect x="1194" y="180" width="130" height="40" rx="20" fill="#22d3ee" fill-opacity="0.18" stroke="#22d3ee" stroke-opacity="0.5"/>
+    <text x="1232" y="205" fill="#67e8f9">Teacher</text>
+    <rect x="1336" y="180" width="124" height="40" rx="20" fill="#1a162b" stroke="#ffffff" stroke-opacity="0.1"/>
+    <text x="1375" y="205" fill="#cbd5e1">Admin</text>
+  </g>
+
+  <!-- Course Cards Row -->
+  <rect x="145" y="275" width="415" height="260" rx="18" fill="#141122" stroke="#a855f7" stroke-opacity="0.3"/>
+  <rect x="175" y="305" width="94" height="28" rx="14" fill="#a855f7" fill-opacity="0.2"/>
+  <text x="195" y="324" fill="#d8b4fe" font-family="monospace" font-weight="700" font-size="13">HSK 4 PRO</text>
+  <text x="175" y="372" fill="#f8fafc" font-family="sans-serif" font-weight="800" font-size="23">Giao tiếp &amp; Ngữ pháp HSK 4</text>
+  <text x="175" y="402" fill="#94a3b8" font-family="sans-serif" font-size="15">24 Bài giảng • Giảng viên: ThS. Trần Mỹ Linh</text>
+  <rect x="175" y="445" width="355" height="12" rx="6" fill="#090710"/>
+  <rect x="175" y="445" width="275" height="12" rx="6" fill="url(#purpleCyan)"/>
+  <text x="175" y="492" fill="#cbd5e1" font-family="monospace" font-size="14">Tiến độ học viên: 78% hoàn thành</text>
+
+  <rect x="592" y="275" width="415" height="260" rx="18" fill="#141122" stroke="#22d3ee" stroke-opacity="0.25"/>
+  <rect x="622" y="305" width="94" height="28" rx="14" fill="#22d3ee" fill-opacity="0.16"/>
+  <text x="642" y="324" fill="#67e8f9" font-family="monospace" font-weight="700" font-size="13">HSK 5 LAB</text>
+  <text x="622" y="372" fill="#f8fafc" font-family="sans-serif" font-weight="800" font-size="23">Luyện Đọc hiểu &amp; Viết Học thuật</text>
+  <text x="622" y="402" fill="#94a3b8" font-family="sans-serif" font-size="15">32 Bài giảng • Kiểm tra định kỳ tự động</text>
+  <rect x="622" y="445" width="355" height="12" rx="6" fill="#090710"/>
+  <rect x="622" y="445" width="220" height="12" rx="6" fill="#22d3ee"/>
+  <text x="622" y="492" fill="#cbd5e1" font-family="monospace" font-size="14">18 Lớp đang mở • 340 Học viên</text>
+
+  <rect x="1039" y="275" width="421" height="260" rx="18" fill="#141122" stroke="#ffffff" stroke-opacity="0.1"/>
+  <text x="1069" y="324" fill="#34d399" font-family="monospace" font-weight="700" font-size="13" letter-spacing="1.5">MODULAR ARCHITECTURE</text>
+  <text x="1069" y="372" fill="#f8fafc" font-family="sans-serif" font-weight="800" font-size="23">Quản trị Học vụ &amp; Điểm số</text>
+  <text x="1069" y="412" fill="#94a3b8" font-family="sans-serif" font-size="15">• Điểm danh &amp; xếp lịch phòng học</text>
+  <text x="1069" y="444" fill="#94a3b8" font-family="sans-serif" font-size="15">• Chấm bài tập &amp; phản hồi 1-1</text>
+  <text x="1069" y="476" fill="#94a3b8" font-family="sans-serif" font-size="15">• Sẵn sàng module AI Pronunciation v2</text>
+
+  <!-- Bottom Academic Operations Panel -->
+  <rect x="145" y="568" width="1315" height="315" rx="18" fill="#141122" stroke="#ffffff" stroke-opacity="0.09"/>
+  <text x="180" y="615" fill="#f8fafc" font-family="sans-serif" font-weight="800" font-size="21">Bảng Điều hành Lớp học &amp; Kết quả Đánh giá (PostgreSQL + Prisma 7)</text>
+
+  <rect x="180" y="645" width="1245" height="58" rx="10" fill="#0b0914"/>
+  <text x="208" y="680" fill="#c084fc" font-family="monospace" font-weight="700" font-size="16">CLS-HSK4-02</text>
+  <text x="380" y="680" fill="#f8fafc" font-family="sans-serif" font-weight="600" font-size="16">Lớp Tối T2-T4-T6 (19:30)</text>
+  <text x="720" y="680" fill="#94a3b8" font-family="sans-serif" font-size="15">Sĩ số: 22/25 học viên</text>
+  <text x="1020" y="680" fill="#34d399" font-family="monospace" font-weight="700" font-size="15">Điểm TB: 8.9 / 10</text>
+  <text x="1280" y="680" fill="#22d3ee" font-family="sans-serif" font-weight="700" font-size="14">ĐANG HỌC</text>
+
+  <rect x="180" y="718" width="1245" height="58" rx="10" fill="#0b0914"/>
+  <text x="208" y="753" fill="#c084fc" font-family="monospace" font-weight="700" font-size="16">CLS-HSK3-05</text>
+  <text x="380" y="753" fill="#f8fafc" font-family="sans-serif" font-weight="600" font-size="16">Lớp Giao tiếp Cấp tốc T3-T5</text>
+  <text x="720" y="753" fill="#94a3b8" font-family="sans-serif" font-size="15">Sĩ số: 20/20 học viên</text>
+  <text x="1020" y="753" fill="#34d399" font-family="monospace" font-weight="700" font-size="15">Điểm TB: 9.2 / 10</text>
+  <text x="1280" y="753" fill="#22d3ee" font-family="sans-serif" font-weight="700" font-size="14">ĐANG HỌC</text>
+
+  <rect x="180" y="791" width="1245" height="58" rx="10" fill="#0b0914"/>
+  <text x="208" y="826" fill="#c084fc" font-family="monospace" font-weight="700" font-size="16">CLS-HSK5-01</text>
+  <text x="380" y="826" fill="#f8fafc" font-family="sans-serif" font-weight="600" font-size="16">Luyện thi Chứng chỉ Quốc tế</text>
+  <text x="720" y="826" fill="#94a3b8" font-family="sans-serif" font-size="15">Sĩ số: 18/20 học viên</text>
+  <text x="1020" y="826" fill="#fcd34d" font-family="monospace" font-weight="700" font-size="15">Thi thử tuần 8</text>
+  <text x="1280" y="826" fill="#c084fc" font-family="sans-serif" font-weight="700" font-size="14">TUYỂN SINH</text>
+</svg>

@@ -13,7 +13,7 @@ import BackgroundAtmosphere from '@/components/ui/BackgroundAtmosphere';
 import Navbar from '@/components/layout/Navbar';
 import Footer from '@/components/layout/Footer';
 
-// Sections — reordered: Projects before Experience/Skills
+// Sections
 import Hero from '@/components/sections/Hero';
 import About from '@/components/sections/About';
 import Projects from '@/components/sections/Projects';
@@ -28,63 +28,47 @@ export default function App() {
   const [loading, setLoading] = useState(() => !prefersReducedMotion);
   const container = useRef<HTMLDivElement>(null);
 
-  // Scroll-triggered animations - runs after preloader completes
   useGSAP(
     () => {
       if (loading || prefersReducedMotion) return;
 
-      // Hero entry animations
-      gsap.to('.hero-desc', { y: 0, opacity: 1, duration: 1, delay: 0.2, ease: 'power3.out' });
+      gsap.to('.hero-desc', { y: 0, opacity: 1, duration: 0.9, delay: 0.15, ease: 'power3.out' });
       gsap.to('.hero-card-1', {
         y: 0,
         opacity: 1,
         rotate: 0,
-        duration: 1.2,
-        delay: 0.4,
+        duration: 1.1,
+        delay: 0.3,
         ease: 'power4.out',
       });
       gsap.to('.hero-card-2', {
-        x: 0,
+        y: 0,
         opacity: 1,
-        rotate: 0,
-        duration: 1.2,
-        delay: 0.6,
+        duration: 1.1,
+        delay: 0.5,
         ease: 'power4.out',
       });
 
-      // About section scroll animations
       gsap.from('.about-title', {
-        scrollTrigger: { trigger: '#about', start: 'top 70%' },
-        y: 50,
+        scrollTrigger: { trigger: '#about', start: 'top 75%' },
+        y: 45,
         opacity: 0,
-        duration: 1,
+        duration: 0.9,
         ease: 'power3.out',
       });
       gsap.from('.about-text', {
-        scrollTrigger: { trigger: '#about', start: 'top 60%' },
-        y: 30,
+        scrollTrigger: { trigger: '#about', start: 'top 68%' },
+        y: 28,
         opacity: 0,
-        duration: 1,
-        delay: 0.2,
+        duration: 0.9,
+        delay: 0.15,
         ease: 'power3.out',
       });
 
-      // Project cards stagger
-      gsap.utils.toArray<HTMLElement>('.project-card').forEach((card) => {
-        gsap.from(card, {
-          scrollTrigger: { trigger: card, start: 'top 85%' },
-          y: 80,
-          opacity: 0,
-          duration: 1,
-          ease: 'power3.out',
-        });
-      });
-
-      // Experience cards
       gsap.utils.toArray<HTMLElement>('.exp-card').forEach((card) => {
         gsap.from(card, {
           scrollTrigger: { trigger: card, start: 'top 85%' },
-          y: 60,
+          y: 50,
           opacity: 0,
           duration: 0.8,
           ease: 'power3.out',

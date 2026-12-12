@@ -1,23 +1,28 @@
+import { ArrowUpRight, Github, CheckCircle2 } from 'lucide-react';
 import { PERSONAL_INFO, PROJECTS } from '@/data/portfolio';
+import { useLanguage } from '@/contexts/LanguageContext';
 
 const Hero = () => {
+  const { lang, t } = useLanguage();
+  const featured = PROJECTS[0];
+
   return (
     <section
       id="hero"
-      className="min-h-screen pt-24 sm:pt-32 px-4 sm:px-6 md:px-12 pb-12 flex flex-col justify-center relative z-10 overflow-hidden"
+      className="min-h-screen pt-24 sm:pt-28 px-4 sm:px-6 md:px-12 pb-14 flex flex-col justify-center relative z-10 overflow-hidden"
       aria-label="Hero"
     >
-      <div className="grid grid-cols-12 gap-4 sm:gap-6 w-full max-w-[1600px] mx-auto h-full flex-grow items-center">
+      <div className="grid grid-cols-12 gap-6 lg:gap-10 w-full max-w-[1600px] mx-auto items-center">
         {/* Left Column */}
-        <div className="col-span-12 md:col-span-7 flex flex-col justify-center z-20">
+        <div className="col-span-12 lg:col-span-7 flex flex-col justify-center z-20">
           <div className="hero-text-container relative">
             {/* Subtitle badge */}
-            <div className="mb-4 sm:mb-6 inline-flex items-center gap-2 px-3 sm:px-4 py-1.5 border border-accent/30 rounded-full text-[10px] sm:text-xs font-bold tracking-[0.15em] sm:tracking-[0.2em] text-accent uppercase">
-              <span className="w-1.5 h-1.5 sm:w-2 sm:h-2 bg-accent rounded-full animate-pulse" />
-              {PERSONAL_INFO.subtitle}
+            <div className="mb-5 sm:mb-6 inline-flex items-center gap-2.5 px-3.5 sm:px-4 py-1.5 border border-accent/35 bg-accent/5 rounded-full text-[10px] sm:text-xs font-bold tracking-[0.14em] text-accent uppercase">
+              <span className="w-2 h-2 bg-emerald-400 rounded-full animate-pulse" />
+              <span>{t(PERSONAL_INFO.subtitle)}</span>
             </div>
 
-            <h1 className="hero-title font-display text-[48px] sm:text-[64px] md:text-[100px] lg:text-[120px] xl:text-[150px] leading-[0.85] font-black tracking-tighter mix-blend-difference">
+            <h1 className="hero-title font-display text-[54px] sm:text-[76px] md:text-[104px] xl:text-[138px] leading-[0.86] font-black tracking-tighter">
               TRUNG
               <br />
               <span className="text-stroke hover:text-stroke-cyan transition-colors duration-500">
@@ -25,66 +30,104 @@ const Hero = () => {
               </span>
             </h1>
 
-            <div className="mt-6 sm:mt-8 md:mt-12 max-w-md hero-desc opacity-0 transform translate-y-8">
-              <p className="text-base sm:text-lg md:text-xl text-white/70 font-light leading-relaxed">
-                {PERSONAL_INFO.role}{' '}
-                <span className="italic text-accent font-medium">crafting solutions</span> with
-                ReactJS, Django & modern web technologies.
+            <div className="mt-4 sm:mt-5 flex flex-wrap items-center gap-2 text-xs sm:text-sm font-mono text-white/55">
+              <span className="text-accent font-semibold">{PERSONAL_INFO.role}</span>
+              <span>•</span>
+              <span>TypeScript / React / Next.js</span>
+              <span>•</span>
+              <span>FastAPI / Django / Node.js</span>
+            </div>
+
+            <div className="mt-5 sm:mt-7 max-w-xl hero-desc opacity-0 transform translate-y-8">
+              <p className="text-base sm:text-lg text-white/75 font-light leading-relaxed">
+                {t(PERSONAL_INFO.heroTagline)}
               </p>
-              <div className="mt-6 sm:mt-8 flex flex-wrap gap-3 sm:gap-4">
+
+              <div className="mt-7 sm:mt-8 flex flex-wrap items-center gap-3 sm:gap-4">
                 <a
                   href="#projects"
-                  className="px-6 sm:px-8 py-3 bg-white text-black font-bold text-xs sm:text-sm tracking-wider hover:-translate-y-1 transition-transform inline-block"
+                  className="px-6 sm:px-8 py-3.5 bg-white text-black font-bold text-xs sm:text-sm tracking-wider uppercase hover:bg-accent hover:-translate-y-0.5 transition-all inline-flex items-center gap-2"
                 >
-                  VIEW PROJECTS
+                  <span>{lang === 'vi' ? 'Xem Dự Án Nổi Bật' : 'Explore Projects'}</span>
+                  <ArrowUpRight size={16} strokeWidth={2.5} />
                 </a>
                 <a
                   href="#contact"
-                  className="px-6 sm:px-8 py-3 border border-white/20 text-xs sm:text-sm tracking-wider hover:bg-white/10 transition-colors inline-block"
+                  className="px-6 sm:px-8 py-3.5 border border-white/25 text-xs sm:text-sm tracking-wider uppercase hover:border-white hover:bg-white/10 transition-all inline-block font-semibold"
                 >
-                  CONTACT ME
+                  {lang === 'vi' ? 'Liên Hệ Ngay' : 'Contact Me'}
+                </a>
+                <a
+                  href={PERSONAL_INFO.github}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="px-4 py-3.5 border border-white/10 bg-white/5 hover:border-accent/50 text-white/75 hover:text-white transition-all inline-flex items-center gap-2 text-xs font-mono"
+                >
+                  <Github size={15} className="text-accent" />
+                  <span>26 Repos • 750+ Contribs</span>
                 </a>
               </div>
             </div>
           </div>
         </div>
 
-        {/* Right Column — Decorative project cards */}
-        <div className="col-span-12 md:col-span-5 relative mt-8 sm:mt-16 md:mt-0 h-[280px] sm:h-[350px] md:h-[500px] lg:h-[600px]">
-          {/* Featured project card */}
-          <div className="hero-card-1 absolute top-0 lg:top-[10%] right-0 lg:right-[10%] w-[200px] sm:w-[260px] md:w-[280px] lg:w-[360px] aspect-[4/5] bg-[#111] border border-white/10 p-1 group z-10 opacity-0 transform translate-y-12 rotate-3">
-            <div className="relative w-full h-full bg-[#1a1a1a] flex items-center justify-center overflow-hidden">
-              <img
-                src={PROJECTS[0].image}
-                className="w-full h-full object-cover grayscale opacity-50 group-hover:grayscale-0 group-hover:scale-105 transition-all duration-700"
-                alt={PROJECTS[0].title}
-                loading="lazy"
-              />
-              <div className="absolute inset-0 bg-gradient-to-t from-black via-black/40 to-transparent flex flex-col justify-end p-4 sm:p-6 lg:p-8">
-                <p className="text-[8px] sm:text-[10px] text-accent font-bold tracking-widest mb-1 sm:mb-2 uppercase">
-                  Featured Work
-                </p>
-                <h3 className="text-lg sm:text-xl lg:text-2xl font-display font-bold">
-                  {PROJECTS[0].title}
-                </h3>
-              </div>
+        {/* Right Column — Featured Flagship System & Architecture Telemetry */}
+        <div className="col-span-12 lg:col-span-5 relative mt-4 lg:mt-0 flex flex-col gap-4">
+          {/* Primary Featured Project Showcase (16:10 exact frame — no awkward cropping) */}
+          <div className="hero-card-1 relative w-full bg-[#0d111a] border border-white/15 rounded-xl p-2 sm:p-2.5 shadow-2xl group opacity-0 transform translate-y-10">
+            <div className="flex items-center justify-between px-2 pb-2 text-[11px] font-mono text-white/50">
+              <span className="inline-flex items-center gap-1.5 text-accent font-semibold">
+                <span className="w-1.5 h-1.5 rounded-full bg-accent" />
+                {lang === 'vi' ? 'ĐỒ ÁN TIÊU BIỂU #01' : 'FLAGSHIP SYSTEM #01'}
+              </span>
+              <span>{t(featured.badge)}</span>
             </div>
+
+            <a
+              href="#projects"
+              className="block relative w-full aspect-[16/10] rounded-lg overflow-hidden bg-[#070a10] border border-white/10"
+            >
+              <img
+                src={featured.image}
+                className="w-full h-full object-cover group-hover:scale-[1.03] transition-transform duration-700"
+                alt={featured.title}
+              />
+              <div className="absolute inset-0 bg-gradient-to-t from-black/85 via-black/20 to-transparent flex flex-col justify-end p-4 sm:p-5">
+                <h2 className="text-lg sm:text-xl font-display font-bold text-white flex items-center justify-between">
+                  <span>{featured.title}</span>
+                  <ArrowUpRight
+                    size={18}
+                    className="text-accent transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-transform"
+                  />
+                </h2>
+                <p className="text-xs text-white/70 line-clamp-1 mt-1">{t(featured.description)}</p>
+              </div>
+            </a>
           </div>
 
-          {/* Secondary info card */}
-          <div className="hero-card-2 hidden md:block absolute bottom-[5%] lg:bottom-[15%] left-[-5%] lg:left-[-20%] w-[220px] lg:w-[260px] aspect-square bg-surface/80 backdrop-blur-xl border border-white/10 p-4 lg:p-6 shadow-2xl z-20 opacity-0 transform -translate-x-12 -rotate-6">
-            <div className="h-full flex flex-col justify-between">
-              <div className="text-3xl lg:text-4xl text-white/5 font-bold uppercase font-display">
-                02
+          {/* Secondary Engineering Proof Card */}
+          <div className="hero-card-2 bg-surface/90 backdrop-blur-xl border border-white/10 rounded-xl p-4 sm:p-5 shadow-xl opacity-0 transform translate-y-8">
+            <div className="text-[11px] font-mono uppercase tracking-widest text-white/45 mb-3">
+              {lang === 'vi'
+                ? 'Năng lực Kỹ thuật Đã Kiểm chứng trên GitHub'
+                : 'Verified Engineering Capabilities'}
+            </div>
+            <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5 text-xs text-white/80">
+              <div className="flex items-center gap-2">
+                <CheckCircle2 size={14} className="text-accent flex-shrink-0" />
+                <span>React 19 / Next.js 16 + TypeScript</span>
               </div>
-              <div>
-                <h3 className="text-base lg:text-lg font-bold font-display mb-2">
-                  {PROJECTS[1].title}
-                </h3>
-                <p className="text-[10px] lg:text-xs text-white/50 mb-3 lg:mb-4 leading-relaxed">
-                  {PROJECTS[1].description}
-                </p>
-                <div className="w-8 h-[1px] bg-accent" />
+              <div className="flex items-center gap-2">
+                <CheckCircle2 size={14} className="text-accent flex-shrink-0" />
+                <span>FastAPI, Django 5 &amp; Express 5</span>
+              </div>
+              <div className="flex items-center gap-2">
+                <CheckCircle2 size={14} className="text-accent-2 flex-shrink-0" />
+                <span>OpenCV / MediaPipe &amp; Gemini AI</span>
+              </div>
+              <div className="flex items-center gap-2">
+                <CheckCircle2 size={14} className="text-emerald-400 flex-shrink-0" />
+                <span>Docker, CI/CD &amp; 1,400+ Auto Tests</span>
               </div>
             </div>
           </div>
@@ -93,11 +136,11 @@ const Hero = () => {
 
       {/* Scroll indicator */}
       <div
-        className="absolute bottom-6 sm:bottom-8 left-4 sm:left-6 md:left-12 flex items-center gap-3 sm:gap-4 text-[10px] tracking-[0.3em] font-medium text-white/40 uppercase"
+        className="hidden sm:flex absolute bottom-6 left-6 md:left-12 items-center gap-3 text-[10px] tracking-[0.3em] font-medium text-white/35 uppercase"
         aria-hidden="true"
       >
-        <div className="w-[1px] h-8 sm:h-12 bg-gradient-to-b from-white/40 to-transparent" />
-        <span className="rotate-90 origin-left translate-y-4">Scroll</span>
+        <div className="w-[1px] h-10 bg-gradient-to-b from-white/40 to-transparent" />
+        <span>Scroll</span>
       </div>
     </section>
   );

@@ -1,28 +1,26 @@
-# Trung Huy - Fullstack Developer Portfolio
+# Trương Minh Trung Huy — Fullstack Developer Portfolio
 
-Personal portfolio website for presenting profile, projects, skills, experience, resume, and contact information.
+Personal portfolio website showcasing fullstack engineering systems, AI/Computer Vision applications, commercial web projects, open-source repositories, technical skills, and bilingual (`VI / EN`) resume.
+
+- **Live Portfolio**: [https://truongminhtrunghuy.vercel.app](https://truongminhtrunghuy.vercel.app)
+- **GitHub**: [https://github.com/TrungHuy242](https://github.com/TrungHuy242)
+
+## Key Highlights
+
+- **Bilingual (`VI / EN`) Experience**: Instant language switching persisted in `localStorage` across every section.
+- **GitHub-Verified Project Lineup**:
+  - **6 Flagship Systems** with custom dark-mode UI previews, engineering highlights, and category filtering (`DAU Attendance System`, `Clinic Appointment System`, `LimoGreen Electric Shuttle`, `Zhong Ruan LMS`, `Chatify Realtime Messenger`, `FB Pulse Tracker AI`).
+  - **8 Open-Source Archive Repositories** highlighting breadth across WebGL PWA (`locket-web`), VietQR Fintech automation (`mmo_store`), OAuth2 Core (`jwt-auth-service`), Computer Vision (`MaskGuard AI`), VNPay E-Commerce (`nike-store`), Gemini Chatbot (`shoe-ecommerce`), Flutter (`StudyFlow`), and Redis caching (`url_short_link`).
+- **Print-Ready Online CV (`/cv.html` & `/resume.pdf`)**: Synchronized A4 developer resume with one-click browser PDF printing.
 
 ## Tech Stack
 
 - React 19 + TypeScript
-- Vite
+- Vite 6
 - Tailwind CSS v4
-- GSAP animations
-- Lucide React icons
-- Web3Forms-ready contact form
-
-## Project Structure
-
-```text
-src/
-  components/
-    layout/      Navbar and Footer
-    sections/    Hero, About, Projects, Experience, Skills, Contact
-    ui/          CustomCursor, Preloader, BackgroundAtmosphere, ErrorBoundary
-  data/          Portfolio content
-  hooks/         Shared React hooks
-  types/         TypeScript interfaces
-```
+- GSAP + ScrollTrigger
+- Lucide React
+- Web3Forms Contact API (with `mailto:` fallback)
 
 ## Getting Started
 
@@ -33,17 +31,7 @@ npm run dev
 
 Open `http://localhost:3000`.
 
-## Environment
-
-Copy `.env.example` to `.env.local` and fill in the values you want to enable.
-
-```bash
-VITE_WEB3FORMS_KEY=your_web3forms_access_key
-```
-
-If `VITE_WEB3FORMS_KEY` is empty, the contact form falls back to opening the user's email client with a prefilled message.
-
-## Scripts
+## Available Scripts
 
 ```bash
 npm run dev
@@ -56,11 +44,5 @@ npm run preview
 
 ## Content Updates
 
-- Update profile, links, projects, skills, education, and activities in `src/data/portfolio.ts`.
-- Replace `public/images/portrait.jpg` with your portrait.
-- Replace `public/resume.pdf` with your latest resume.
-- Replace `public/og-image.png` when you want a new social sharing preview.
-
-## Deployment
-
-The project includes `vercel.json` for SPA rewrites on Vercel.
+- Edit personal profile, projects, archive, skills, and journey milestones in `src/data/portfolio.ts`.
+- Edit the print-ready A4 online CV in `public/cv.html` and static PDF in `public/resume.pdf`.

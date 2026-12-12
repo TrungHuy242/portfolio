@@ -1,5 +1,8 @@
 {
   "rewrites": [
-    { "source": "/((?!assets|images|favicon|og-image|resume).*)", "destination": "/index.html" }
+    {
+      "source": "/((?!assets|images|favicon|og-image|resume|cv).*)",
+      "destination": "/index.html"
+    }
   ]
 }
