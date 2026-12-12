@@ -2,6 +2,7 @@ import type {
   PersonalInfo,
   Project,
   ArchiveProject,
+  ArchiveCategory,
   CapabilityBlock,
   JourneyRecord,
   LocalizedString,
@@ -25,15 +26,67 @@ export const PERSONAL_INFO: PersonalInfo = {
     en: 'Danang Architecture University',
   },
   degree: {
-    vi: 'Kỹ sư Công nghệ Thông tin (2022 đến 2027, hoàn thành ĐATN 12/2026)',
-    en: 'B.Eng. in Information Technology (2022 to 2027, thesis defended 12/2026)',
+    vi: 'Kỹ sư Công nghệ Thông tin (khóa 2022 đến 2027, hoàn thành ĐATN 12/2026)',
+    en: 'B.Eng. in Information Technology (2022 to 2027, thesis completed 12/2026)',
   },
 };
 
 export const PROJECTS: Project[] = [
   {
     id: '01',
+    title: 'DAU Attendance System',
+    domainLabel: 'daucheckin.zcloudviet.xyz',
+    period: '08/2026 đến 12/2026',
+    role: {
+      vi: 'Đồ án tốt nghiệp kỹ sư CNTT',
+      en: 'Undergraduate graduation thesis',
+    },
+    metric: {
+      vi: '195 commits, 1.268 bài test đơn vị và 14 bộ kiểm thử Playwright E2E',
+      en: '195 commits, 1,268 unit tests, and 14 Playwright E2E suites',
+    },
+    description: {
+      vi: 'Hệ thống điểm danh sự kiện bằng nhận diện khuôn mặt YuNet và SFace 128 chiều kết hợp kiểm tra thực thể sống MediaPipe chống giả mạo bằng ảnh tĩnh.',
+      en: 'Event check-in platform pairing 128-D YuNet/SFace facial vectors with MediaPipe blink and head-turn liveness checks.',
+    },
+    tech: ['FastAPI', 'React 18', 'TypeScript', 'PostgreSQL 16', 'OpenCV', 'MediaPipe', 'Docker'],
+    highlights: {
+      vi: [
+        'Chỉ lưu vector đặc trưng 128 chiều trong PostgreSQL 16, không lưu ảnh khuôn mặt gốc',
+        'Phân quyền ba cấp (Admin, Organizer, Participant) kèm nhật ký kiểm toán chỉ ghi thêm',
+        'Đạt 600 Pytest backend, 668 Vitest frontend, 14 bộ Playwright E2E, chạy VPS qua Docker và Caddy 2',
+      ],
+      en: [
+        'Stores only 128-D facial embeddings in PostgreSQL 16 with zero raw face photos retained',
+        'Enforces three additive roles (Admin, Organizer, Participant) with append-only audit logs',
+        'Verified by 600 Pytest, 668 Vitest, and 14 Playwright suites; deployed via Docker and Caddy 2',
+      ],
+    },
+    github: 'https://github.com/TrungHuy242/dau-attendance-system',
+    liveUrl: 'https://daucheckin.zcloudviet.xyz',
+    specs: [
+      {
+        label: { vi: 'Thị giác máy tính', en: 'Vision pipeline' },
+        value: { vi: 'YuNet + SFace 128-D + MediaPipe', en: 'YuNet + SFace 128-D + MediaPipe' },
+      },
+      {
+        label: { vi: 'Chống giả mạo', en: 'Anti-spoofing' },
+        value: { vi: 'Kiểm tra chớp mắt & xoay đầu thực', en: 'Live blink & head-turn check' },
+      },
+      {
+        label: { vi: 'Độ phủ kiểm thử', en: 'Automated QA' },
+        value: { vi: '600 Pytest, 668 Vitest, 14 E2E', en: '600 Pytest, 668 Vitest, 14 E2E' },
+      },
+      {
+        label: { vi: 'Bảo mật dữ liệu', en: 'Privacy storage' },
+        value: { vi: 'PostgreSQL 16 (0 ảnh mặt gốc)', en: 'PostgreSQL 16 (0 raw face photos)' },
+      },
+    ],
+  },
+  {
+    id: '02',
     title: 'LimoGreen Electric Shuttle',
+    domainLabel: 'limogreen.vercel.app',
     period: '12/2026',
     role: {
       vi: 'Dự án thương mại thực tế',
@@ -77,65 +130,15 @@ export const PROJECTS: Project[] = [
         value: { vi: 'Next.js 16 App Router (SSR/SSG)', en: 'Next.js 16 App Router (SSR/SSG)' },
       },
       {
-        label: { vi: 'Triển khai', en: 'Deployment' },
-        value: { vi: 'Vercel Edge Network', en: 'Vercel Edge Network' },
-      },
-    ],
-  },
-  {
-    id: '02',
-    title: 'DAU Attendance System',
-    period: '08/2026 đến 12/2026',
-    role: {
-      vi: 'Đồ án tốt nghiệp kỹ sư CNTT',
-      en: 'Undergraduate graduation thesis',
-    },
-    metric: {
-      vi: '195 commits, 1.268 bài test đơn vị và 14 bộ kiểm thử Playwright',
-      en: '195 commits, 1,268 unit tests, and 14 Playwright E2E suites',
-    },
-    description: {
-      vi: 'Hệ thống điểm danh sự kiện bằng nhận diện khuôn mặt YuNet và SFace 128 chiều kết hợp kiểm tra thực thể sống MediaPipe chống giả mạo bằng ảnh tĩnh.',
-      en: 'Event check-in platform pairing 128-D YuNet/SFace facial vectors with MediaPipe blink and head-turn liveness checks.',
-    },
-    tech: ['FastAPI', 'React 18', 'TypeScript', 'PostgreSQL 16', 'OpenCV', 'MediaPipe', 'Docker'],
-    highlights: {
-      vi: [
-        'Chỉ lưu vector đặc trưng 128 chiều trong PostgreSQL 16, không lưu ảnh khuôn mặt gốc',
-        'Phân quyền ba cấp (Admin, Organizer, Participant) kèm bảng nhật ký kiểm toán chỉ ghi thêm',
-        'Đạt 600 Pytest backend, 668 Vitest frontend, 14 bộ Playwright E2E, chạy trên VPS qua Docker và Caddy 2',
-      ],
-      en: [
-        'Stores only 128-D facial embeddings in PostgreSQL 16 with zero raw face photos retained',
-        'Enforces three additive roles (Admin, Organizer, Participant) with append-only audit logs',
-        'Verified by 600 Pytest, 668 Vitest, and 14 Playwright suites; deployed via Docker and Caddy 2',
-      ],
-    },
-    github: 'https://github.com/TrungHuy242/dau-attendance-system',
-    liveUrl: 'https://daucheckin.zcloudviet.xyz',
-    screenshot: {
-      src: '/images/screens/dau-home-desktop.png',
-      width: 2880,
-      height: 1800,
-      alt: {
-        vi: 'Cổng tra cứu sự kiện DAU Check-in',
-        en: 'DAU Check-in public event portal',
-      },
-    },
-    specs: [
-      {
-        label: { vi: 'Mô hình AI', en: 'Vision pipeline' },
-        value: { vi: 'YuNet + SFace 128-D + MediaPipe', en: 'YuNet + SFace 128-D + MediaPipe' },
-      },
-      {
-        label: { vi: 'Độ phủ kiểm thử', en: 'Test suites' },
-        value: { vi: '600 Pytest, 668 Vitest, 14 E2E', en: '600 Pytest, 668 Vitest, 14 E2E' },
+        label: { vi: 'Chuẩn SEO', en: 'Search schema' },
+        value: { vi: 'LocalBusiness JSON-LD & Sitemap', en: 'LocalBusiness JSON-LD & Sitemap' },
       },
     ],
   },
   {
     id: '03',
     title: 'Clinic Appointment System',
+    domainLabel: 'clinic-appointment-system-amber.vercel.app',
     period: '01/2026 đến 05/2026',
     role: {
       vi: 'Scrum Master kiêm lập trình viên Fullstack (nhóm 5 người)',
@@ -187,6 +190,7 @@ export const PROJECTS: Project[] = [
   {
     id: '04',
     title: 'Zhong Ruan LMS',
+    domainLabel: 'github.com/TrungHuy242/zhong-ruan-lms',
     period: '05/2026 đến 08/2026',
     role: {
       vi: 'Lập trình viên Fullstack',
@@ -236,6 +240,7 @@ export const PROJECTS: Project[] = [
   {
     id: '05',
     title: 'Chatify Messenger',
+    domainLabel: 'github.com/TrungHuy242/Chatify',
     period: '08/2026 đến 09/2026',
     role: {
       vi: 'Lập trình viên Fullstack',
@@ -285,6 +290,7 @@ export const PROJECTS: Project[] = [
   {
     id: '06',
     title: 'MaskGuard AI',
+    domainLabel: 'mask-face-detection.vercel.app',
     period: '11/2025',
     role: {
       vi: 'Lập trình viên AI & Fullstack',
@@ -328,100 +334,115 @@ export const PROJECTS: Project[] = [
         value: { vi: 'Keras MobileNetV2 + Haar Cascade', en: 'Keras MobileNetV2 + Haar Cascade' },
       },
       {
-        label: { vi: 'Giao tiếp luồng video', en: 'Streaming' },
+        label: { vi: 'Giao tiếp video', en: 'Streaming' },
         value: { vi: 'FastAPI WebSocket', en: 'FastAPI WebSocket' },
       },
     ],
   },
 ];
 
+export const ARCHIVE_FILTERS: Array<{ id: ArchiveCategory; label: LocalizedString }> = [
+  { id: 'all', label: { vi: 'Tất cả (8)', en: 'All (8)' } },
+  { id: 'ai', label: { vi: 'AI & WebGL', en: 'AI & WebGL' } },
+  { id: 'fintech', label: { vi: 'Thanh toán & Bảo mật', en: 'Payments & Auth' } },
+  { id: 'web', label: { vi: 'Web & Đa nền tảng', en: 'Web & Mobile' } },
+];
+
 export const ARCHIVE_PROJECTS: ArchiveProject[] = [
   {
     id: '07',
+    category: 'ai',
     title: 'FB Pulse Tracker AI',
     period: '06/2026',
     summary: {
       vi: 'Phân tích sắc thái bình luận từ tệp ZIP Facebook bằng Gemini 2.0 Flash, vẽ biểu đồ ECharts và xuất Excel',
       en: 'Facebook ZIP comment sentiment analyzer using Gemini 2.0 Flash, ECharts, Firebase, and XLSX export',
     },
-    stack: 'React 19, TypeScript, Firebase, Gemini 2.0, Playwright',
+    stack: ['React 19', 'TypeScript', 'Firebase', 'Gemini 2.0', 'Playwright'],
     github: 'https://github.com/TrungHuy242/FB-Pulse-Tracker',
   },
   {
     id: '08',
+    category: 'ai',
     title: 'Locket Web & Photobooth PWA',
     period: '12/2026',
     summary: {
       vi: 'Ứng dụng PWA cho Locket tích hợp phòng chụp WebGL 20 bộ lọc màu và chuyển mã video HEVC sang H.264',
       en: 'Locket PWA client featuring a 20-filter WebGL photobooth and FastAPI FFmpeg HEVC transcoding',
     },
-    stack: 'FastAPI, React 18 PWA, WebGL, FFmpeg, Docker',
+    stack: ['FastAPI', 'React 18 PWA', 'WebGL', 'FFmpeg', 'Docker'],
     github: 'https://github.com/TrungHuy242/locket-web',
   },
   {
     id: '09',
+    category: 'fintech',
     title: 'MMO Automation Store',
     period: '07/2026',
     summary: {
       vi: 'Cửa hàng tài nguyên số tự động 24/7 dùng webhook VietQR, mã hóa kho hàng AES-256 và gửi qua Telegram',
       en: 'Automated digital goods store with VietQR webhook payments, AES-256 encryption, and Telegram delivery',
     },
-    stack: 'Node.js, React, PostgreSQL, Prisma, VietQR, Nginx',
+    stack: ['Node.js', 'React', 'PostgreSQL', 'Prisma', 'VietQR'],
     github: 'https://github.com/TrungHuy242/mmo_store',
   },
   {
     id: '10',
+    category: 'fintech',
     title: 'Fullstack JWT Auth Core',
     period: '05/2026',
     summary: {
       vi: 'Bộ khung xác thực tái sử dụng gồm JWT xoay vòng, OAuth Google/Facebook và nhật ký hoạt động xuất Excel',
       en: 'Reusable authentication core with rotating JWTs, Google/Facebook OAuth, RBAC, and Excel audit exports',
     },
-    stack: 'Express, Prisma, MySQL, OAuth2, React, Docker',
+    stack: ['Express', 'Prisma', 'MySQL', 'OAuth2', 'Docker'],
     github: 'https://github.com/TrungHuy242/jwt-auth-service',
   },
   {
     id: '11',
+    category: 'fintech',
     title: 'Nike Performance Store',
     period: '04/2026',
     summary: {
       vi: 'Cửa hàng thương mại điện tử bán giày thể thao tích hợp quản trị đơn hàng và thanh toán VNPay',
       en: 'Sneaker e-commerce storefront and order management dashboard integrated with VNPay checkout',
     },
-    stack: 'Next.js 16, TypeScript, Prisma 7, MySQL, VNPay',
+    stack: ['Next.js 16', 'TypeScript', 'Prisma 7', 'MySQL', 'VNPay'],
     github: 'https://github.com/TrungHuy242/nike-store',
   },
   {
     id: '12',
+    category: 'ai',
     title: 'Shoe Store & Gemini Assistant',
     period: '11/2025',
     summary: {
       vi: 'Website bán giày có trợ lý tư vấn tiếng Việt dùng Gemini AI và bảng thống kê doanh thu, mã giảm giá',
       en: 'Shoe storefront pairing a Vietnamese Gemini shopping chatbot with admin revenue analytics',
     },
-    stack: 'Django 5 DRF, React, MySQL, JWT, Gemini API',
+    stack: ['Django 5 DRF', 'React', 'MySQL', 'JWT', 'Gemini API'],
     github: 'https://github.com/TrungHuy242/shoe-ecommerce',
   },
   {
     id: '13',
+    category: 'web',
     title: 'StudyFlow Cross-Platform',
     period: '04/2026',
     summary: {
       vi: 'Ứng dụng lập kế hoạch học tập đa nền tảng đồng bộ đám mây Supabase và lưu trữ cục bộ SQLite',
       en: 'Cross-platform study planner for Android, iOS, and Web synced with Supabase and local SQLite',
     },
-    stack: 'Flutter, Dart, Supabase, SQLite, GoRouter',
+    stack: ['Flutter', 'Dart', 'Supabase', 'SQLite', 'GoRouter'],
     github: 'https://github.com/TrungHuy242/StudyFlow',
   },
   {
     id: '14',
+    category: 'web',
     title: 'URL Shortener & Click Stats',
     period: '05/2026',
     summary: {
       vi: 'Dịch vụ rút gọn liên kết dùng bộ đệm Redis và bảng thống kê lượt nhấp theo thiết bị, quốc gia',
       en: 'Link shortener backed by Redis caching, rate limiting, and device/country click analytics',
     },
-    stack: 'Node.js, Express 5, PostgreSQL, Redis, React',
+    stack: ['Node.js', 'Express 5', 'PostgreSQL', 'Redis', 'React'],
     github: 'https://github.com/TrungHuy242/url_short_link',
     liveUrl: 'https://url-short-link.vercel.app',
   },
@@ -429,72 +450,97 @@ export const ARCHIVE_PROJECTS: ArchiveProject[] = [
 
 export const CAPABILITY_BLOCKS: CapabilityBlock[] = [
   {
+    iconKey: 'backend',
     title: {
       vi: 'Kiến trúc Backend & API',
       en: 'Backend & API Engineering',
     },
     summary: {
-      vi: 'Thiết kế dịch vụ RESTful và WebSocket hai chiều, phân quyền chặt chẽ, tối ưu truy vấn ORM và bảo vệ biên chống bot.',
-      en: 'Designing RESTful and bi-directional WebSocket services, strict role permissions, ORM query layers, and rate-limited edges.',
+      vi: 'Thiết kế dịch vụ RESTful và WebSocket hai chiều, phân quyền đa vai trò, tối ưu truy vấn ORM và bảo vệ biên chống bot.',
+      en: 'Designing RESTful and bi-directional WebSocket services, role permissions, ORM query layers, and rate-limited edges.',
     },
-    items: [
-      'Python 3.12, FastAPI, Django 5 REST Framework',
-      'Node.js, Express 5, TypeScript, Socket.io',
-      'Prisma 7, SQLAlchemy 2, Alembic, JWT, OAuth2, Arcjet',
+    tags: [
+      'Python 3.12',
+      'FastAPI',
+      'Django 5 DRF',
+      'Node.js',
+      'Express 5',
+      'Prisma 7',
+      'SQLAlchemy 2',
+      'Socket.io',
+      'JWT & OAuth2',
+      'Arcjet',
     ],
   },
   {
+    iconKey: 'frontend',
     title: {
       vi: 'Giao diện Web & Đa nền tảng',
       en: 'Frontend & Cross-Platform UI',
     },
     summary: {
-      vi: 'Xây dựng ứng dụng khách tốc độ cao, chuẩn SEO kỹ thuật và dễ thao tác trên cả máy tính lẫn điện thoại.',
+      vi: 'Xây dựng ứng dụng khách tốc độ cao, chuẩn SEO kỹ thuật và thao tác mượt trên cả máy tính lẫn di động.',
       en: 'Building responsive client interfaces with technical SEO, typed state management, and keyboard accessibility.',
     },
-    items: ['React 18/19, Next.js 16 App Router, Vite', 'Tailwind CSS v4, Ant Design, Zustand, TanStack Query', 'Flutter, Dart'],
+    tags: [
+      'TypeScript',
+      'React 18 / 19',
+      'Next.js 16',
+      'Tailwind CSS v4',
+      'Ant Design',
+      'Zustand',
+      'TanStack Query',
+      'Flutter & Dart',
+    ],
   },
   {
+    iconKey: 'database',
     title: {
-      vi: 'Cơ sở dữ liệu & Bộ đệm',
-      en: 'Databases & Storage',
+      vi: 'Cơ sở dữ liệu & Lưu trữ',
+      en: 'Databases & Cloud Storage',
     },
     summary: {
-      vi: 'Mô hình hóa dữ liệu quan hệ, nhật ký kiểm toán bất biến và lưu trữ tệp đám mây.',
-      en: 'Relational schema design, append-only audit logs, caching, and cloud object storage.',
+      vi: 'Mô hình hóa dữ liệu quan hệ, nhật ký kiểm toán bất biến, bộ đệm tốc độ cao và lưu trữ đám mây.',
+      en: 'Relational schema design, append-only audit logs, in-memory caching, and cloud object storage.',
     },
-    items: ['PostgreSQL 16, MySQL, MariaDB', 'MongoDB, Redis, SQLite', 'Supabase, Firebase, Cloudinary'],
+    tags: ['PostgreSQL 16', 'MySQL', 'MongoDB', 'Redis', 'SQLite', 'Supabase', 'Firebase', 'Cloudinary'],
   },
   {
+    iconKey: 'ai',
     title: {
       vi: 'AI Thực chiến & Thị giác máy tính',
       en: 'Applied AI & Computer Vision',
     },
     summary: {
-      vi: 'Đưa mô hình nhận diện khuôn mặt, chống giả mạo và LLM vào luồng nghiệp vụ thực tế.',
-      en: 'Integrating facial recognition, liveness anti-spoofing, and LLM pipelines into real workflows.',
+      vi: 'Đưa mô hình nhận diện khuôn mặt, kiểm tra thực thể sống và LLM vào luồng nghiệp vụ thực tế.',
+      en: 'Integrating facial recognition, liveness anti-spoofing, and LLM pipelines into real products.',
     },
-    items: ['OpenCV (YuNet, SFace 128-D), MediaPipe', 'TensorFlow, Keras MobileNetV2', 'Google Gemini API, FFmpeg'],
+    tags: ['OpenCV (YuNet / SFace)', 'MediaPipe', 'TensorFlow', 'MobileNetV2', 'Google Gemini API', 'FFmpeg'],
   },
   {
+    iconKey: 'devops',
     title: {
-      vi: 'Kiểm thử tự động & Hạ tầng',
-      en: 'Automated QA & Deployment',
+      vi: 'Kiểm thử tự động & Vận hành',
+      en: 'Automated QA & Infrastructure',
     },
     summary: {
-      vi: 'Kiểm soát hồi quy bằng kiểm thử đơn vị, E2E và đóng gói container triển khai trên VPS.',
+      vi: 'Kiểm soát hồi quy bằng kiểm thử đơn vị, E2E và đóng gói container triển khai trên Linux VPS.',
       en: 'Preventing regressions through automated test suites and containerized Linux deployments.',
     },
-    items: ['Pytest, Vitest, Playwright E2E, Robot Framework', 'Docker, Docker Compose, Nginx, Caddy 2', 'GitHub Actions, Linux VPS, Vercel, Render'],
+    tags: ['Pytest (600+)', 'Vitest (668+)', 'Playwright E2E', 'Docker Compose', 'Nginx', 'Caddy 2', 'GitHub Actions'],
   },
 ];
 
 export const JOURNEY_RECORDS: JourneyRecord[] = [
   {
     period: '08/2026 đến 12/2026',
+    roleBadge: {
+      vi: 'Đồ án tốt nghiệp',
+      en: 'Graduation thesis',
+    },
     title: {
-      vi: 'Hoàn thành Đồ án Tốt nghiệp hệ thống điểm danh khuôn mặt AI',
-      en: 'Completed Graduation Thesis on AI facial recognition attendance',
+      vi: 'Nghiên cứu & xây dựng hệ thống điểm danh khuôn mặt DAU Check-in',
+      en: 'Engineered DAU Check-in facial recognition attendance system',
     },
     place: {
       vi: 'Đại học Kiến Trúc Đà Nẵng',
@@ -502,37 +548,45 @@ export const JOURNEY_RECORDS: JourneyRecord[] = [
     },
     detail: {
       vi: 'Phát triển trọn vẹn từ thuật toán chống giả mạo MediaPipe đến 1.282 bài kiểm thử tự động và triển khai VPS.',
-      en: 'Engineered full pipeline from MediaPipe anti-spoofing to 1,282 automated test suites and VPS deployment.',
+      en: 'Built the full pipeline from MediaPipe anti-spoofing to 1,282 automated test suites and VPS deployment.',
     },
   },
   {
     period: '12/2025 đến 05/2026',
+    roleBadge: {
+      vi: 'Scrum Master (5 người)',
+      en: 'Scrum Master (5 members)',
+    },
     title: {
-      vi: 'Scrum Master nhóm 5 thành viên xây dựng hệ thống phòng khám',
-      en: 'Scrum Master for a 5-member team building MediCare Clinic',
+      vi: 'Điều phối nhóm phát triển hệ thống đặt lịch phòng khám MediCare',
+      en: 'Led 5-person team delivering MediCare Clinic booking platform',
     },
     place: {
       vi: 'Học phần Công nghệ Phần mềm',
       en: 'Software Engineering Capstone',
     },
     detail: {
-      vi: 'Phân rã backlog, review pull request trên GitHub, thiết kế CSDL PostgreSQL và viết hơn 200 bài test Django.',
-      en: 'Managed sprint backlog, reviewed GitHub pull requests, designed PostgreSQL tables, and wrote 200+ Django tests.',
+      vi: 'Phân rã backlog, review pull request trên GitHub (Pull Shark x2), thiết kế CSDL PostgreSQL và viết hơn 200 bài test Django.',
+      en: 'Managed sprint backlog, reviewed GitHub PRs (Pull Shark x2), designed PostgreSQL tables, and wrote 200+ Django tests.',
     },
   },
   {
     period: '2022 đến 2027',
+    roleBadge: {
+      vi: 'Đào tạo kỹ sư',
+      en: 'Engineering degree',
+    },
     title: {
-      vi: 'Sinh viên chuyên ngành Công nghệ Thông tin',
-      en: 'Undergraduate in Information Technology',
+      vi: 'Chuyên ngành Công nghệ Thông tin',
+      en: 'Bachelor of Engineering in Information Technology',
     },
     place: {
       vi: 'Đại học Kiến Trúc Đà Nẵng',
       en: 'Danang Architecture University',
     },
     detail: {
-      vi: 'Tích lũy 26 kho mã nguồn mở và hơn 750 đóng góp trên GitHub xoay quanh Web Fullstack, kiểm thử và AI.',
-      en: 'Built 26 public repositories and 750+ GitHub contributions spanning fullstack web, automated QA, and AI.',
+      vi: 'Xây dựng 26 kho mã nguồn mở và hơn 750 đóng góp trên GitHub xoay quanh Web Fullstack, kiểm thử tự động và AI.',
+      en: 'Published 26 open-source repositories and 750+ GitHub contributions across fullstack web, automated QA, and AI.',
     },
   },
 ];

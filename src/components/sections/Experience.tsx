@@ -13,7 +13,7 @@ const Experience = () => {
           </h2>
           <p className="lead">
             {lang === 'vi'
-              ? 'Kinh nghiệm điều phối nhóm phần mềm và nghiên cứu đồ án tại Đại học Kiến Trúc Đà Nẵng.'
+              ? 'Các cột mốc điều phối nhóm phần mềm và bảo vệ đồ án tại Đại học Kiến Trúc Đà Nẵng.'
               : 'Team leadership and engineering milestones at Danang Architecture University.'}
           </p>
         </div>
@@ -21,13 +21,26 @@ const Experience = () => {
         <div className="index-box" data-reveal>
           {JOURNEY_RECORDS.map((row) => (
             <div key={row.period} className="journey-row">
-              <div>
+              <div style={{ display: 'grid', gap: 'var(--space-2xs)' }}>
                 <p className="num" style={{ fontWeight: 900, fontSize: 'var(--text-lg)' }}>
                   {row.period}
                 </p>
                 <p style={{ fontSize: 'var(--text-sm)', color: 'var(--color-muted)' }}>
                   {t(row.place)}
                 </p>
+                <span
+                  style={{
+                    justifySelf: 'start',
+                    marginTop: 'var(--space-2xs)',
+                    padding: 'var(--space-3xs) var(--space-xs)',
+                    background: 'var(--color-accent)',
+                    color: 'var(--color-accent-ink)',
+                    fontSize: 'var(--text-xs)',
+                    fontWeight: 700,
+                  }}
+                >
+                  {t(row.roleBadge)}
+                </span>
               </div>
 
               <h3>{t(row.title)}</h3>

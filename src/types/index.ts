@@ -18,6 +18,7 @@ export interface ProjectSpecRow {
 export interface Project {
   id: string;
   title: string;
+  domainLabel: string;
   period: string;
   role: LocalizedString;
   metric: LocalizedString;
@@ -35,24 +36,29 @@ export interface Project {
   specs: ProjectSpecRow[];
 }
 
+export type ArchiveCategory = 'all' | 'ai' | 'fintech' | 'web';
+
 export interface ArchiveProject {
   id: string;
+  category: Exclude<ArchiveCategory, 'all'>;
   title: string;
   period: string;
   summary: LocalizedString;
-  stack: string;
+  stack: string[];
   github: string;
   liveUrl?: string;
 }
 
 export interface CapabilityBlock {
+  iconKey: 'backend' | 'frontend' | 'database' | 'ai' | 'devops';
   title: LocalizedString;
   summary: LocalizedString;
-  items: string[];
+  tags: string[];
 }
 
 export interface JourneyRecord {
   period: string;
+  roleBadge: LocalizedString;
   title: LocalizedString;
   place: LocalizedString;
   detail: LocalizedString;
