@@ -10,77 +10,64 @@ export interface LocalizedStringArray {
   en: string[];
 }
 
-export type ProjectCategory = 'all' | 'fullstack' | 'ai' | 'realtime' | 'commercial';
+export interface ProjectSpecRow {
+  label: LocalizedString;
+  value: LocalizedString;
+}
 
 export interface Project {
   id: string;
   title: string;
-  category: Exclude<ProjectCategory, 'all'>;
   period: string;
   role: LocalizedString;
-  badge: LocalizedString;
+  metric: LocalizedString;
   description: LocalizedString;
   tech: string[];
   highlights: LocalizedStringArray;
   github: string;
   liveUrl?: string;
-  image: string;
-  gridClass: string;
+  screenshot?: {
+    src: string;
+    width: number;
+    height: number;
+    alt: LocalizedString;
+  };
+  specs: ProjectSpecRow[];
 }
 
 export interface ArchiveProject {
+  id: string;
   title: string;
   period: string;
   summary: LocalizedString;
-  tech: string[];
+  stack: string;
   github: string;
   liveUrl?: string;
 }
 
-export type SkillCategory = 'language' | 'frontend' | 'backend' | 'ai_data' | 'devops';
-
-export interface Skill {
-  name: string;
-  fullName: string;
-  category: SkillCategory;
-  featured?: boolean;
-}
-
-export interface Education {
-  school: LocalizedString;
-  major: LocalizedString;
-  period: string;
-  status: LocalizedString;
-}
-
-export interface JourneyMilestone {
-  period: string;
-  type: 'thesis' | 'commercial' | 'leadership' | 'education';
-  badge: LocalizedString;
+export interface CapabilityBlock {
   title: LocalizedString;
-  organization: LocalizedString;
-  description: LocalizedString;
-  metrics?: string[];
-  link?: string;
+  summary: LocalizedString;
+  items: string[];
 }
 
-export interface StatItem {
-  value: string;
-  label: LocalizedString;
+export interface JourneyRecord {
+  period: string;
+  title: LocalizedString;
+  place: LocalizedString;
+  detail: LocalizedString;
 }
 
 export interface PersonalInfo {
   name: string;
   shortName: string;
-  role: string;
-  subtitle: LocalizedString;
-  heroTagline: LocalizedString;
   phone: string;
+  phoneDisplay: string;
   email: string;
   facebook: string;
   github: string;
   portfolioUrl: string;
-  location: LocalizedString;
-  bio: LocalizedString;
-  bioSecondary: LocalizedString;
+  city: LocalizedString;
+  school: LocalizedString;
+  degree: LocalizedString;
 }

@@ -25,17 +25,29 @@ class ErrorBoundary extends Component<Props, State> {
   render() {
     if (this.state.hasError) {
       return (
-        <div className="min-h-screen bg-[#050505] flex items-center justify-center px-6">
-          <div className="text-center max-w-md">
-            <h1 className="text-6xl font-display font-black mb-4 text-white">Oops!</h1>
-            <p className="text-white/60 text-lg mb-8">
-              Đã xảy ra lỗi không mong muốn. Vui lòng tải lại trang.
+        <div
+          style={{
+            minHeight: '100svh',
+            background: 'var(--color-paper)',
+            color: 'var(--color-ink)',
+            display: 'grid',
+            placeItems: 'center',
+            padding: 'var(--gutter)',
+          }}
+        >
+          <div className="index-box" style={{ padding: 'var(--space-xl)', maxWidth: '32rem' }}>
+            <h1 style={{ fontSize: 'var(--text-section)', marginBottom: 'var(--space-md)' }}>
+              KHÔNG THỂ HIỂN THỊ TRANG
+            </h1>
+            <p style={{ marginBottom: 'var(--space-lg)' }}>
+              Trình duyệt gặp lỗi khi dựng giao diện. Hãy tải lại trang để khôi phục phiên làm việc.
             </p>
             <button
+              type="button"
               onClick={() => window.location.reload()}
-              className="px-8 py-3 bg-white text-black font-bold text-sm tracking-wider hover:-translate-y-1 transition-transform"
+              className="btn btn--ink"
             >
-              TẢI LẠI TRANG
+              Tải lại trang
             </button>
           </div>
         </div>
